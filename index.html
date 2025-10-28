@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bundle & Save</title>
+    <style>
+        :root {
+            --primary: #008060;
+            --border: #d9d9d9;
+            --bg: #ffffff;
+            --text: #222;
+            --muted: #777;
+            --highlight: #eaf8f2;
+            --popular: #2b6cb0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Inter", Arial, sans-serif;
+            background-color: #f6f7f9;
+            color: var(--text);
+            padding: 40px 15px;
+        }
+
+        .bundle-container {
+            max-width: 420px;
+            margin: 0 auto;
+            background: var(--bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 24px;
+        }
+
+        .bundle-container h2 {
+            text-align: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 22px;
+            font-weight: 700;
+        }
+
+        .bundle-option {
+            display: flex;
+            flex-direction: column;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+
+        .bundle-option:hover {
+            border-color: var(--primary);
+        }
+
+        .bundle-option.selected {
+            border-color: var(--primary);
+            background: var(--highlight);
+            box-shadow: 0 0 0 3px rgba(0, 128, 96, 0.1);
+        }
+
+        .bundle-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .bundle-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bundle-left input[type="radio"] {
+            accent-color: var(--primary);
+            transform: scale(1.3);
+        }
+
+        .bundle-left span {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .bundle-right {
+            text-align: right;
+        }
+
+        .bundle-right .price {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .bundle-right .discount {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            right: 16px;
+            background: var(--popular);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .extra-selectors {
+            display: none;
+            margin-top: 12px;
+            border-top: 1px solid #eee;
+            padding-top: 12px;
+        }
+
+        .bundle-option.selected .extra-selectors {
+            display: block;
+        }
+
+        .selector-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .selector-row span {
+            font-weight: 600;
+            width: 20px;
+            color: var(--muted);
+        }
+
+        select {
+            flex: 1;
+            padding: 6px 8px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #fff;
+            font-size: 0.9rem;
+        }
+
+        .footer-section {
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .shipping {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .total-price {
+            font-weight: 700;
+            font-size: 1rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .add-btn {
+            width: 100%;
+            background: var(--primary);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #00684a;
+        }
+
+        @media (max-width: 420px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            .bundle-container {
+                padding: 18px;
+            }
+
+            .bundle-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+
+            .bundle-right {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bundle-container">
+        <h2>Bundle & Save</h2>
+
+        <!-- 1 Pair -->
+        <label class="bundle-option selected" data-price="195.00">
+            <div class="bundle-header">
+                <div class="bundle-left">
+                    <input type="radio" name="bundle" checked />
+                    <span>1 Pair</span>
+                </div>
+                <div class="bundle-right">
+                    <div class="price">DKK 195.00</div>
+                    <div class="discount">50% OFF</div>
+                </div>
+            </div>
+
+            <div class="extra-selectors">
+                <div class="selector-row">
+                    <span>#1</span>
+                    <select>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select>
+                        <option>Colour</option>
+                        <option>Black</option>
+                        <option>White</option>
+                    </select>
+                </div>
+                <div class="selector-row">
+                    <span>#2</span>
+                    <select>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select>
+                        <option>Colour</option>
+                        <option>Black</option>
+                        <option>White</option>
+                    </select>
+                </div>
+            </div>
+        </label>
+
+        <!-- 2 Pair -->
+        <label class="bundle-option" data-price="345.00">
+            <div class="popular-badge">Most Popular</div>
+            <div class="bundle-header">
+                <div class="bundle-left">
+                    <input type="radio" name="bundle" />
+                    <span>2 Pair</span>
+                </div>
+                <div class="bundle-right">
+                    <div class="price">DKK 345.00</div>
+                    <div class="discount">40% OFF</div>
+                </div>
+            </div>
+
+            <div class="extra-selectors">
+                <div class="selector-row">
+                    <span>#1</span>
+                    <select>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select>
+                        <option>Colour</option>
+                        <option>Black</option>
+                        <option>White</option>
+                    </select>
+                </div>
+                <div class="selector-row">
+                    <span>#2</span>
+                    <select>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select>
+                        <option>Colour</option>
+                        <option>Black</option>
+                        <option>White</option>
+                    </select>
+                </div>
+            </div>
+        </label>
+
+        <!-- 3 Pair -->
+        <label class="bundle-option" data-price="528.00">
+            <div class="bundle-header">
+                <div class="bundle-left">
+                    <input type="radio" name="bundle" />
+                    <span>3 Pair</span>
+                </div>
+                <div class="bundle-right">
+                    <div class="price">DKK 528.00</div>
+                    <div class="discount">60% OFF</div>
+                </div>
+            </div>
+
+            <div class="extra-selectors">
+                <div class="selector-row">
+                    <span>#1</span>
+                    <select>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select>
+                        <option>Colour</option>
+                        <option>Black</option>
+                        <option>White</option>
+                    </select>
+                </div>
+                <div class="selector-row">
+                    <span>#2</span>
+                    <select>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select>
+                        <option>Colour</option>
+                        <option>Black</option>
+                        <option>White</option>
+                    </select>
+                </div>
+            </div>
+        </label>
+
+        <div class="footer-section">
+            <span class="shipping">Free 2 Day Shipping</span>
+            <span class="total-price">Total : <strong>DKK 195.00</strong></span>
+            <button class="add-btn">+ Add to Cart</button>
+        </div>
+    </div>
+
+    <script>
+        const options = document.querySelectorAll('.bundle-option');
+        const totalPrice = document.querySelector('.total-price strong');
+
+        options.forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelector('.bundle-option.selected')?.classList.remove('selected');
+                option.classList.add('selected');
+                option.querySelector('input').checked = true;
+                totalPrice.textContent = `DKK ${option.dataset.price}`;
+            });
+        });
+    </script>
+</body>
+
+</html>
